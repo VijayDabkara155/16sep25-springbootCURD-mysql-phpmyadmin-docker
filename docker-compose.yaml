@@ -1,0 +1,40 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: demo
+    ports:
+      - "3306:3306"
+    networks:
+      - springboot-net
+
+  demo-app:
+    build: ./project/backend/demo
+    container_name: demo-app
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql-db
+    networks:
+      - springboot-net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    environment:
+      PMA_HOST: mysql-db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql-db
+    networks:
+      - springboot-net
+
+networks:
+  springboot-net:
+    driver: bridge
+
