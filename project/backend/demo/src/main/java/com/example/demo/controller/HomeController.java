@@ -8,6 +8,7 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "Hello, Spring Boot is running!";
+        return "✅ Spring Boot API is running! Visit /users to see the API endpoints.";
     }
 }
+
